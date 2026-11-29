@@ -181,7 +181,7 @@ export function RegistroTab() {
                       <td className="py-3 px-3 whitespace-nowrap">
                         {info ? (
                           <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${info.bg}`}
+                            className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${info.className}`}
                           >
                             {info.label}
                           </span>
@@ -295,7 +295,7 @@ export function RegistroTab() {
                 {detalleItem.intencion_id !== null ? (
                   <span
                     className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold ${
-                      INTENT_INFO[detalleItem.intencion_id]?.bg || 'bg-steel-100 text-steel-800'
+                      INTENT_INFO[detalleItem.intencion_id]?.className || 'bg-steel-100 text-steel-800'
                     }`}
                   >
                     {INTENT_INFO[detalleItem.intencion_id]?.label || `Clase ${detalleItem.intencion_id}`}

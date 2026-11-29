@@ -226,7 +226,7 @@ export function ProbadorTab() {
               {resultado.que_hacer}
             </p>
             <div className="mt-2 text-xs text-steel-600 font-mono">
-              Acción en sistema: <span className="font-bold text-navy-800">{resultado.accion}</span>
+              Acción en sistema: <span className="font-bold text-navy-800 break-all">{resultado.accion}</span>
             </div>
           </div>
 

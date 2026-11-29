@@ -65,8 +65,11 @@ export function ChatLogs() {
             ultimo_rol: null,
           };
         }
+        // JavaScript solo compara hasta milisegundos: si pregunta y respuesta empatan, va primero el cliente.
         const ordered = [...g.mensajes].sort(
-          (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+          (a, b) =>
+            new Date(a.timestamp) - new Date(b.timestamp) ||
+            Number(b.rol === 'user') - Number(a.rol === 'user')
         );
         const firstUser = ordered.find((x) => x.rol === 'user') || ordered[0];
         const ultimo = ordered[ordered.length - 1];

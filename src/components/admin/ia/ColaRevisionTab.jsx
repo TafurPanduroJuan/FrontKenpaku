@@ -94,7 +94,7 @@ export function ColaRevisionTab({ showToast }) {
     onError: (err) => {
       let msg = 'No se pudo guardar la etiqueta.';
       if (err.response?.status === 409) {
-        msg = 'Este mensaje ya fue etiquetado previamente.';
+        msg = err.response.data?.detail || 'Este mensaje pertenece al conjunto reservado.';
       } else if (err.response?.status === 404) {
         msg = 'El registro de chat no fue encontrado en el sistema.';
       } else if (err.response?.data?.detail) {
@@ -338,7 +338,7 @@ export function ColaRevisionTab({ showToast }) {
                         <div className="space-y-1">
                           <span
                             className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                              modeloInfo?.bg || 'bg-steel-100 text-steel-800'
+                              modeloInfo?.className || 'bg-steel-100 text-steel-800'
                             }`}
                           >
                             {modeloInfo?.label || `Clase ${item.intencion_modelo}`}
@@ -354,7 +354,7 @@ export function ColaRevisionTab({ showToast }) {
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                            reglaInfo?.bg || 'bg-steel-100 text-steel-800'
+                            reglaInfo?.className || 'bg-steel-100 text-steel-800'
                           }`}
                         >
                           {reglaInfo?.label || (item.intencion_regla !== null ? `Clase ${item.intencion_regla}` : 'Ninguna')}

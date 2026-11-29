@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   CheckCircle2,
@@ -41,25 +41,18 @@ export function ResumenTab({ showToast }) {
     refetch: refetchModelo,
   } = useQuery({
     queryKey: ['admin', 'ml', 'modelo'],
-    queryFn: async () => {
-      const data = await getModeloInfo();
-      // Inicializar campos de edición si el usuario no los ha modificado
-      if (!isFormDirty) {
-        setConfianzaInput(
-          data.umbral_confianza !== null && data.umbral_confianza !== undefined
-            ? String(data.umbral_confianza)
-            : ''
-        );
-        setRevisionInput(
-          data.umbral_revision !== null && data.umbral_revision !== undefined
-            ? String(data.umbral_revision)
-            : '0.80'
-        );
-      }
-      return data;
-    },
+    queryFn: getModeloInfo,
     staleTime: 1000 * 60 * 5,
   });
+
+  // Rellenar el formulario con lo guardado, también al volver a la pestaña (datos en caché).
+  useEffect(() => {
+    if (!modelo || isFormDirty) return;
+    const { umbral_confianza: conf, umbral_por_defecto: defecto, umbral_revision: revision } = modelo;
+    // Vacío significa "usar el valor del modelo"; así guardar la revisión no fija ni borra la confianza.
+    setConfianzaInput(conf === null || conf === undefined || conf === defecto ? '' : String(conf));
+    setRevisionInput(String(revision ?? '0.80'));
+  }, [modelo, isFormDirty]);
 
   // Consulta de distribución
   const {

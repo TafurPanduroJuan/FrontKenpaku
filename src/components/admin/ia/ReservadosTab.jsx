@@ -321,7 +321,7 @@ export function ReservadosTab() {
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                            realInfo?.bg || 'bg-steel-100 text-steel-800'
+                            realInfo?.className || 'bg-steel-100 text-steel-800'
                           }`}
                         >
                           {realInfo?.label || `Clase ${item.intencion_real}`}
@@ -330,7 +330,7 @@ export function ReservadosTab() {
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                            predInfo?.bg || 'bg-steel-100 text-steel-800'
+                            predInfo?.className || 'bg-steel-100 text-steel-800'
                           }`}
                         >
                           {predInfo?.label || `Clase ${item.intencion_predicha}`}
