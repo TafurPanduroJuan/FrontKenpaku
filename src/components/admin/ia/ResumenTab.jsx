@@ -163,7 +163,6 @@ export function ResumenTab({ showToast }) {
   }
 
   if (isErrorModelo) {
-    const isNetwork = errorModelo?.message === 'Network Error' || !errorModelo?.response;
     return (
       <div className="bg-white rounded-card border border-red-200 p-8 text-center space-y-4">
         <AlertCircle className="w-10 h-10 text-red-500 mx-auto" />
@@ -171,11 +170,6 @@ export function ResumenTab({ showToast }) {
         <p className="text-xs text-steel-600 max-w-md mx-auto">
           {errorModelo?.response?.data?.detail || errorModelo?.message || 'Error de conexión con el servidor.'}
         </p>
-        {isNetwork && (
-          <p className="text-xs text-amber-700 bg-amber-50 p-2 rounded border border-amber-200">
-            Aviso: el servidor de backend puede estar en modo reposo o iniciando.
-          </p>
-        )}
         <Button variant="outline" size="sm" onClick={() => refetchModelo()}>
           Reintentar
         </Button>
@@ -210,12 +204,12 @@ export function ResumenTab({ showToast }) {
   // Fechas y formateos seguros
   const fechaEntrenamiento = modelo?.fecha_entrenamiento
     ? new Date(modelo.fecha_entrenamiento).toLocaleDateString('es-PE', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      })
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
     : 'No registrado';
 
   const f1Porcentaje =
@@ -246,7 +240,7 @@ export function ResumenTab({ showToast }) {
               </span>
             </div>
             <p className="text-xs text-steel-500 mt-1">
-              Versión: <span className="font-mono text-navy-800">{modelo?.version || 'No registrado'}</span> · 
+              Versión: <span className="font-mono text-navy-800">{modelo?.version || 'No registrado'}</span> ·
               Entrenado: <span className="text-navy-800">{fechaEntrenamiento}</span>
             </p>
           </div>
@@ -516,11 +510,10 @@ export function ResumenTab({ showToast }) {
                   key={d}
                   type="button"
                   onClick={() => setDiasDistribucion(d)}
-                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
-                    diasDistribucion === d
-                      ? 'bg-white text-navy-900 shadow-xs'
-                      : 'text-steel-600 hover:text-navy-900'
-                  }`}
+                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${diasDistribucion === d
+                    ? 'bg-white text-navy-900 shadow-xs'
+                    : 'text-steel-600 hover:text-navy-900'
+                    }`}
                 >
                   {d} días
                 </button>
@@ -710,3 +703,4 @@ export function ResumenTab({ showToast }) {
     </div>
   );
 }
+

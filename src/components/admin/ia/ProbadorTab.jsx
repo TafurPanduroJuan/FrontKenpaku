@@ -56,12 +56,12 @@ export function ProbadorTab() {
     const trimmed = mensajeTexto.trim();
 
     if (!trimmed) {
-      setErrorValidacion('El mensaje no puede estar vacío ni contener solo espacios.');
+      setErrorValidacion('Escribe un mensaje antes de probar.');
       return;
     }
 
     if (mensajeTexto.length > 500) {
-      setErrorValidacion(`El mensaje no puede superar los 500 caracteres (${mensajeTexto.length}/500).`);
+      setErrorValidacion(`El mensaje excede los 500 caracteres permitidos (${mensajeTexto.length}/500).`);
       return;
     }
 
@@ -87,9 +87,8 @@ export function ProbadorTab() {
             <h2 className="text-base font-bold text-navy-900">Probador de Intención en Vivo</h2>
           </div>
           <span
-            className={`text-xs font-mono font-bold ${
-              isTooLong ? 'text-red-600' : charCount > 450 ? 'text-amber-600' : 'text-steel-500'
-            }`}
+            className={`text-xs font-mono font-bold ${isTooLong ? 'text-red-600' : charCount > 450 ? 'text-amber-600' : 'text-steel-500'
+              }`}
           >
             {charCount}/500
           </span>
@@ -141,7 +140,6 @@ export function ProbadorTab() {
 
             <Button
               type="submit"
-              onClick={handleProbar}
               variant="blue"
               size="md"
               icon={Send}
@@ -164,23 +162,21 @@ export function ProbadorTab() {
               </span>
               <div className="flex items-center gap-3">
                 <span
-                  className={`text-2xl font-black capitalize ${
-                    resultado.intencion_id === 2
-                      ? 'text-red-700'
-                      : resultado.intencion_id === 3
+                  className={`text-2xl font-black capitalize ${resultado.intencion_id === 2
+                    ? 'text-red-700'
+                    : resultado.intencion_id === 3
                       ? 'text-emerald-700'
                       : resultado.intencion_id === 1
-                      ? 'text-blue-700'
-                      : 'text-navy-900'
-                  }`}
+                        ? 'text-blue-700'
+                        : 'text-navy-900'
+                    }`}
                 >
                   {INTENT_INFO[resultado.intencion_id]?.label || resultado.intencion}
                 </span>
 
                 <span
-                  className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-                    INTENT_INFO[resultado.intencion_id]?.className || 'bg-slate-100 text-slate-800'
-                  }`}
+                  className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${INTENT_INFO[resultado.intencion_id]?.className || 'bg-slate-100 text-slate-800'
+                    }`}
                 >
                   Clase {resultado.intencion_id}
                 </span>
@@ -192,26 +188,24 @@ export function ProbadorTab() {
             {/* Avisos de respaldo y baja confianza */}
             <div className="flex flex-col gap-2 max-w-sm">
               {resultado.fuente === 'regla_respaldo' && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-btn text-xs text-slate-800 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                <div className="p-3 bg-red-50 border border-red-200 rounded-btn text-xs text-red-800 flex items-start gap-2">
+                  <XCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="font-bold">Regla determinista: </strong>
-                    determinada por regla determinista de respaldo, no por el modelo estadístico.
+                    <strong className="font-bold">Modelo no disponible: </strong>
+                    resultado por regla de respaldo por palabras clave.
                   </div>
                 </div>
               )}
-
               {resultado.baja_confianza && (
                 <div className="p-3 bg-amber-50 border border-amber-200 rounded-btn text-xs text-amber-900 flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="font-bold">El modelo no está seguro: </strong>
-                    confianza por debajo del umbral de decisión ({resultado.umbral_usado}). Se atenderá como consulta general.
+                    la probabilidad quedó bajo el umbral ({resultado.umbral_usado}). Se atenderá como consulta general.
                   </div>
                 </div>
               )}
-
-              {!resultado.baja_confianza && resultado.fuente === 'modelo' && (
+              {resultado.fuente === 'modelo' && !resultado.baja_confianza && (
                 <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-btn text-xs text-emerald-800 flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
@@ -236,8 +230,8 @@ export function ProbadorTab() {
             </div>
           </div>
 
-          {/* Probabilidad y marca de umbral */}
-          {resultado.probabilidad !== null && resultado.probabilidad !== undefined && (
+          {/* Probabilidad y marca de umbral (no mostrar si es regla de respaldo) */}
+          {resultado.fuente !== 'regla_respaldo' && resultado.probabilidad !== null && (
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5 font-bold">
@@ -251,9 +245,8 @@ export function ProbadorTab() {
                 <div className="relative w-full h-4 bg-steel-100 rounded-full overflow-visible">
                   <div
                     style={{ width: `${Math.min(100, resultado.probabilidad * 100)}%` }}
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      resultado.baja_confianza ? 'bg-amber-400' : 'bg-brand-600'
-                    }`}
+                    className={`h-full rounded-full transition-all duration-300 ${resultado.baja_confianza ? 'bg-amber-400' : 'bg-brand-600'
+                      }`}
                   />
                   {/* Marca del umbral */}
                   <div
@@ -278,11 +271,10 @@ export function ProbadorTab() {
                     {resultado.probabilidades.map((p) => (
                       <div
                         key={p.intencion_id}
-                        className={`p-3 rounded-lg border text-xs ${
-                          p.intencion_id === resultado.intencion_id
-                            ? 'border-brand-500 bg-brand-50/50 font-bold'
-                            : 'border-steel-200 bg-white'
-                        }`}
+                        className={`p-3 rounded-lg border text-xs ${p.intencion_id === resultado.intencion_id
+                          ? 'border-brand-500 bg-brand-50/50 font-bold'
+                          : 'border-steel-200 bg-white'
+                          }`}
                       >
                         <div className="text-steel-600 truncate">{p.intencion}</div>
                         <div className="text-base font-extrabold text-navy-900 mt-0.5">
@@ -293,33 +285,33 @@ export function ProbadorTab() {
                   </div>
                 </div>
               )}
+            </div>
+          )}
 
-              {/* Palabras que más pesaron */}
-              {resultado.terminos_influyentes && resultado.terminos_influyentes.length > 0 && (
-                <div>
-                  <span className="text-[11px] font-bold text-steel-500 uppercase tracking-wide block mb-2">
-                    Palabras que más influyeron en esta predicción:
+          {/* Palabras que más pesaron */}
+          {resultado.terminos_influyentes && resultado.terminos_influyentes.length > 0 && (
+            <div>
+              <span className="text-[11px] font-bold text-steel-500 uppercase tracking-wide block mb-2">
+                Palabras que más influyeron en esta predicción:
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {resultado.terminos_influyentes.map((term, i) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-steel-100 text-navy-900 border border-steel-200"
+                  >
+                    {term}
                   </span>
-                  <div className="flex flex-wrap gap-2">
-                    {resultado.terminos_influyentes.map((term, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-steel-100 text-navy-900 border border-steel-200"
-                      >
-                        {term}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
           )}
 
           {/* Metadatos técnicos */}
           <div className="pt-4 border-t border-steel-100 flex flex-wrap items-center justify-between text-xs text-steel-500 gap-3 font-mono">
             <div>
-              Versión: <span className="text-navy-900 font-bold">{resultado.modelo_version || 'No registrado'}</span> · 
-              Umbral: <span className="text-navy-900 font-bold">{resultado.umbral_usado}</span> · 
+              Versión: <span className="text-navy-900 font-bold">{resultado.modelo_version || 'No registrado'}</span> ·
+              Umbral: <span className="text-navy-900 font-bold">{resultado.umbral_usado}</span> ·
               Fuente: <span className="text-navy-900 font-bold">{resultado.fuente}</span>
             </div>
             <div className="flex items-center gap-1">
@@ -332,3 +324,4 @@ export function ProbadorTab() {
     </div>
   );
 }
+

@@ -198,6 +198,16 @@ describe('PanelIA Admin Page', () => {
       expect(screen.getByText('Modelo entrenado en datos preliminares.')).toBeDefined();
     });
 
+    it('muestra aviso de servidor despertando si la carga tarda', () => {
+      mlApi.getModeloInfo.mockReturnValueOnce(new Promise(() => {}));
+
+      renderPanelIA();
+
+      expect(
+        screen.getByText(/el servidor de Render puede estar despertando/i)
+      ).toBeDefined();
+    });
+
     it('maneja error de red con mensaje y botón Reintentar', async () => {
       mlApi.getModeloInfo.mockRejectedValueOnce(new Error('Network Error'));
 
@@ -207,7 +217,6 @@ describe('PanelIA Admin Page', () => {
         expect(screen.getByText(/No se pudo cargar la información del modelo/i)).toBeDefined();
       });
 
-      expect(screen.getByText(/Aviso: el servidor de backend puede estar en modo reposo/i)).toBeDefined();
       const botonReintentar = screen.getByRole('button', { name: /Reintentar/i });
       expect(botonReintentar).toBeDefined();
 
@@ -250,9 +259,9 @@ describe('PanelIA Admin Page', () => {
       // No debe llamar a la API
       expect(mlApi.probarMensaje).not.toHaveBeenCalled();
 
-      // Error en español
+      // Error en español según especificación
       expect(
-        screen.getByText('El mensaje no puede estar vacío ni contener solo espacios.')
+        screen.getByText('Escribe un mensaje antes de probar.')
       ).toBeDefined();
 
       // Probar solo espacios
@@ -262,7 +271,7 @@ describe('PanelIA Admin Page', () => {
 
       expect(mlApi.probarMensaje).not.toHaveBeenCalled();
       expect(
-        screen.getByText('El mensaje no puede estar vacío ni contener solo espacios.')
+        screen.getByText('Escribe un mensaje antes de probar.')
       ).toBeDefined();
     });
 
@@ -280,7 +289,7 @@ describe('PanelIA Admin Page', () => {
 
       expect(mlApi.probarMensaje).not.toHaveBeenCalled();
       expect(
-        screen.getByText(/El mensaje no puede superar los 500 caracteres/i)
+        screen.getByText(/El mensaje excede los 500 caracteres permitidos/i)
       ).toBeDefined();
     });
 
@@ -324,14 +333,13 @@ describe('PanelIA Admin Page', () => {
       // Verificar que muestra la intención y porcentaje
       await waitFor(() => {
         expect(screen.getByText('Cotización')).toBeDefined();
-        expect(screen.getAllByText('45.0%').length).toBeGreaterThanOrEqual(1);
       });
 
-      // Aviso de baja confianza
-      expect(screen.getByText(/Confianza por debajo del umbral de decisión/i)).toBeDefined();
+      // Aviso de baja confianza según especificación
+      expect(screen.getByText(/El modelo no está seguro/i)).toBeDefined();
 
-      // Aviso de regla de respaldo
-      expect(screen.getByText(/Determinada por regla determinista de respaldo/i)).toBeDefined();
+      // Aviso de regla de respaldo según especificación
+      expect(screen.getByText(/resultado por regla de respaldo/i)).toBeDefined();
 
       // Términos influyentes
       expect(screen.getByText('precio')).toBeDefined();
