@@ -17,14 +17,16 @@ const PRIORIDAD = [2, 3, 1, 0];
  * Devuelve { id, prob } o null si no hay ninguna predicción confiable.
  */
 export function resumirIntencion(mensajes = []) {
-  const validos = mensajes.filter(
-    (m) =>
+  const validos = mensajes.filter((m) => {
+    const umbral = m.umbral_usado !== null && m.umbral_usado !== undefined ? Number(m.umbral_usado) : INTENT_UMBRAL;
+    return (
       m.rol === 'user' &&
       m.intencion_modelo !== null &&
       m.intencion_modelo !== undefined &&
-      Number(m.probabilidad_modelo) >= INTENT_UMBRAL &&
+      Number(m.probabilidad_modelo) >= umbral &&
       INTENT_INFO[m.intencion_modelo]
-  );
+    );
+  });
   for (const id of PRIORIDAD) {
     const delClase = validos.filter((m) => m.intencion_modelo === id);
     if (delClase.length) {
