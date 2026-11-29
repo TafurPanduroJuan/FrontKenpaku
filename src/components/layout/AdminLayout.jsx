@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, NavLink, useNavigate, Navigate } from 'react-router-dom';
-import { LayoutDashboard, ShoppingBag, Package, BrainCircuit, MessageSquare, AlertOctagon, LogOut, ArrowLeft, TrendingUp, SlidersHorizontal } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, BrainCircuit, Bot, MessageSquare, AlertOctagon, LogOut, ArrowLeft, TrendingUp, SlidersHorizontal } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { NotFound } from '../../pages/NotFound';
 
@@ -22,6 +22,7 @@ export function AdminLayout() {
     { to: '/admin/precios', label: 'Precios y tipo de cambio', icon: SlidersHorizontal },
     { to: '/admin/ventas', label: 'Ventas (Reportes)', icon: TrendingUp },
     { to: '/admin/conocimiento', label: 'Base de Conocimiento IA', icon: BrainCircuit },
+    { to: '/admin/ia', label: 'Panel IA', icon: Bot },
     { to: '/admin/chat', label: 'Historial del Chat', icon: MessageSquare },
     { to: '/admin/reclamos', label: 'Libro de Reclamaciones', icon: AlertOctagon },
   ];

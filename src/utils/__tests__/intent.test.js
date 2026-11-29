@@ -21,4 +21,20 @@ describe('resumirIntencion', () => {
   it('toma la mayor confianza dentro de la misma clase', () => {
     expect(resumirIntencion([user(1, 0.6), user(1, 0.93)])).toEqual({ id: 1, prob: 0.93 });
   });
+
+  it('respeta umbral_usado si está presente por mensaje', () => {
+    // con umbral_usado 0.85, probabilidad 0.70 es baja confianza -> null
+    expect(
+      resumirIntencion([
+        { rol: 'user', intencion_modelo: 2, probabilidad_modelo: 0.70, umbral_usado: 0.85 },
+      ])
+    ).toBeNull();
+
+    // con umbral_usado 0.60, probabilidad 0.70 es válida
+    expect(
+      resumirIntencion([
+        { rol: 'user', intencion_modelo: 2, probabilidad_modelo: 0.70, umbral_usado: 0.60 },
+      ])
+    ).toEqual({ id: 2, prob: 0.70 });
+  });
 });

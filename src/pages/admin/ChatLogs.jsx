@@ -354,12 +354,16 @@ export function ChatLogs() {
                         minute: '2-digit',
                       })
                     : '';
+                  const umbralMsg =
+                    m.umbral_usado !== null && m.umbral_usado !== undefined
+                      ? Number(m.umbral_usado)
+                      : INTENT_UMBRAL;
                   const hasValidIntent =
                     isUser &&
                     m.intencion_modelo !== null &&
                     m.intencion_modelo !== undefined &&
                     INTENT_INFO[m.intencion_modelo] &&
-                    Number(m.probabilidad_modelo) >= INTENT_UMBRAL;
+                    Number(m.probabilidad_modelo) >= umbralMsg;
 
                   return (
                     <div
