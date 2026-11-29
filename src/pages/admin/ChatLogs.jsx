@@ -65,8 +65,11 @@ export function ChatLogs() {
             ultimo_rol: null,
           };
         }
+        // JavaScript solo compara hasta milisegundos: si pregunta y respuesta empatan, va primero el cliente.
         const ordered = [...g.mensajes].sort(
-          (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+          (a, b) =>
+            new Date(a.timestamp) - new Date(b.timestamp) ||
+            Number(b.rol === 'user') - Number(a.rol === 'user')
         );
         const firstUser = ordered.find((x) => x.rol === 'user') || ordered[0];
         const ultimo = ordered[ordered.length - 1];
@@ -354,12 +357,16 @@ export function ChatLogs() {
                         minute: '2-digit',
                       })
                     : '';
+                  const umbralMsg =
+                    m.umbral_usado !== null && m.umbral_usado !== undefined
+                      ? Number(m.umbral_usado)
+                      : INTENT_UMBRAL;
                   const hasValidIntent =
                     isUser &&
                     m.intencion_modelo !== null &&
                     m.intencion_modelo !== undefined &&
                     INTENT_INFO[m.intencion_modelo] &&
-                    Number(m.probabilidad_modelo) >= INTENT_UMBRAL;
+                    Number(m.probabilidad_modelo) >= umbralMsg;
 
                   return (
                     <div

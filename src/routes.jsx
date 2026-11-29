@@ -22,6 +22,7 @@ import { Products } from './pages/admin/Products';
 import { ProductImport } from './pages/admin/ProductImport';
 import { ProductForm } from './pages/admin/ProductForm';
 import { Knowledge } from './pages/admin/Knowledge';
+import { PanelIA } from './pages/admin/PanelIA';
 import { ChatLogs } from './pages/admin/ChatLogs';
 import { ClaimsAdmin } from './pages/admin/ClaimsAdmin';
 import { AdminVentas } from './pages/admin/AdminVentas';
@@ -72,6 +73,7 @@ const router = createBrowserRouter([
       { path: 'precios', element: <PricingSettings /> },
       { path: 'ventas', element: <AdminVentas /> },
       { path: 'conocimiento', element: <Knowledge /> },
+      { path: 'ia', element: <PanelIA /> },
       { path: 'chat', element: <ChatLogs /> },
       { path: 'reclamos', element: <ClaimsAdmin /> },
       { path: 'pedidos', element: <Navigate to="/caja/pedidos" replace /> },
