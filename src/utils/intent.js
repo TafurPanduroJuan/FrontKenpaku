@@ -1,4 +1,4 @@
-// Intención del mensaje según el modelo de ML (APF3). 0 consulta, 1 cotización, 2 reclamo, 3 compra.
+// Intención del mensaje según el modelo de ML. 0 consulta, 1 cotización, 2 reclamo, 3 compra.
 export const INTENT_UMBRAL = 0.5;
 
 export const INTENT_INFO = {
@@ -6,6 +6,17 @@ export const INTENT_INFO = {
   1: { label: 'Cotización', className: 'bg-blue-100 text-blue-800 border-blue-200' },
   2: { label: 'Reclamo', className: 'bg-red-100 text-red-800 border-red-200' },
   3: { label: 'Compra', className: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+};
+
+export const INTENT_NEGOCIO = {
+  0: { significado: 'Consulta general', que_hacer: 'El asesor virtual responde. No necesitas hacer nada.' },
+  1: { significado: 'El cliente pide precio o cotización', que_hacer: 'Ofrece una proforma (acción manual).' },
+  2: { significado: 'Posible reclamo o problema con un producto o pedido', que_hacer: 'Contacta al cliente hoy; se envió alerta a Telegram.' },
+  3: { significado: 'El cliente quiere comprar', que_hacer: 'Contacta al cliente para cerrar la venta; se envió alerta prioritaria.' },
+};
+export const NEGOCIO_BAJA_CONFIANZA = {
+  significado: 'El modelo no está seguro',
+  que_hacer: 'Se atiende como consulta general. Revísalo en la Cola de revisión.',
 };
 
 // Prioridad para resumir una conversación: lo que requiere acción humana primero.
