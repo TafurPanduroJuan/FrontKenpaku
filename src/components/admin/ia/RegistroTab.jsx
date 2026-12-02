@@ -19,7 +19,7 @@ import { getPredicciones } from '../../../api/ml';
 import { Button } from '../../ui/Button';
 import { Modal } from '../../ui/Modal';
 import { Skeleton } from '../../ui/Skeleton';
-import { INTENT_INFO } from '../../../utils/intent';
+import { INTENT_INFO, INTENT_NEGOCIO, NEGOCIO_BAJA_CONFIANZA } from '../../../utils/intent';
 
 const ORIGENES = [
   { id: '', label: 'Todos los orígenes' },
@@ -288,15 +288,24 @@ export function RegistroTab() {
               </div>
             </div>
 
+            {detalleItem.intencion_id !== null && detalleItem.intencion_id !== undefined && (() => {
+              const n = detalleItem.baja_confianza ? NEGOCIO_BAJA_CONFIANZA : INTENT_NEGOCIO[detalleItem.intencion_id];
+              return n ? (
+                <div className="rounded-lg border border-steel-200 bg-steel-50 p-3 text-sm">
+                  <p className="font-semibold text-navy-900">Qué significa: <span className="font-normal">{n.significado}</span></p>
+                  <p className="mt-1 font-semibold text-navy-900">Qué hacer: <span className="font-normal">{n.que_hacer}</span></p>
+                </div>
+              ) : null;
+            })()}
+
             {/* Cuadrícula de metadatos de clasificación */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <span className="text-xs font-medium text-steel-500 block">Intención clasificada</span>
                 {detalleItem.intencion_id !== null ? (
                   <span
-                    className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold ${
-                      INTENT_INFO[detalleItem.intencion_id]?.className || 'bg-steel-100 text-steel-800'
-                    }`}
+                    className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold ${INTENT_INFO[detalleItem.intencion_id]?.className || 'bg-steel-100 text-steel-800'
+                      }`}
                   >
                     {INTENT_INFO[detalleItem.intencion_id]?.label || `Clase ${detalleItem.intencion_id}`}
                   </span>
